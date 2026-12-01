@@ -39,6 +39,26 @@ object Neuigkeiten {
 
     val LISTE: List<Version> = listOf(
         Version(
+            62, "1.32.0",
+            listOf(
+                Punkt(
+                    "Food & Boost: Aktivität aus Samsung Health. Unter Profil → „Aktivität aus Samsung Health“ verbinden, " +
+                        "dann hebt Bewegung (Kalorien, Schritte) dein Kalorienziel an. Alles bleibt auf dem Handy.",
+                    varianten = setOf("ela"), module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: Der Ruheumsatz von Samsung Health steht neben der eigenen Rechnung, mit Empfehlung, welcher " +
+                        "besser passt. Du wählst, welcher gilt. Gewicht aus Samsung Health lässt sich ins Profil übernehmen.",
+                    varianten = setOf("ela"), module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: Neues Ziel unter Profil → Tagesziele: Zunehmen, Halten oder Abnehmen, mit einstellbarem " +
+                        "Überschuss oder Defizit pro Tag. Der Rückblick sagt, wie viel zum Zunehmen noch fehlt.",
+                    module = setOf("tracker"),
+                ),
+            ),
+        ),
+        Version(
             61, "1.31.0",
             listOf(
                 Punkt(
