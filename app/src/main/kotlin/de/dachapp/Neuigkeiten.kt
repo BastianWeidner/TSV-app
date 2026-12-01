@@ -39,6 +39,65 @@ object Neuigkeiten {
 
     val LISTE: List<Version> = listOf(
         Version(
+            62, "1.32.0",
+            listOf(
+                Punkt(
+                    "Food & Boost: Aktivität aus Samsung Health. Unter Profil → „Aktivität aus Samsung Health“ verbinden, " +
+                        "dann hebt Bewegung (Kalorien, Schritte) dein Kalorienziel an. Alles bleibt auf dem Handy.",
+                    varianten = setOf("ela"), module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: Der Ruheumsatz von Samsung Health steht neben der eigenen Rechnung, mit Empfehlung, welcher " +
+                        "besser passt. Du wählst, welcher gilt. Gewicht aus Samsung Health lässt sich ins Profil übernehmen.",
+                    varianten = setOf("ela"), module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: Neues Ziel unter Profil → Tagesziele: Zunehmen, Halten oder Abnehmen, mit einstellbarem " +
+                        "Überschuss oder Defizit pro Tag. Der Rückblick sagt, wie viel zum Zunehmen noch fehlt.",
+                    module = setOf("tracker"),
+                ),
+            ),
+        ),
+        Version(
+            61, "1.31.0",
+            listOf(
+                Punkt(
+                    "Krafttraining: Neuer Reiter „Mobil“ für Aufwärmen, Dehnen und Stabilisierung. Fertige Abläufe " +
+                        "(z. B. Rumpf-Basis, Dehnen Beine & Rücken) oder eigene zusammenstellen, ein Haltetimer mit Ton führt " +
+                        "durch jede Übung, bei „je Seite“ erst links, dann rechts. Jede Übung zeigt ihre Bewegung als kleine Animation.",
+                    module = setOf("krafttraining"),
+                ),
+                Punkt(
+                    "Krafttraining: Vor dem ersten Satz schlägt die App passendes Aufwärmen vor, nach dem Training passendes " +
+                        "Dehnen. Einheiten und das Stabi-Wochenziel stehen im Rückblick. Reiter und Vorschläge lassen sich unter " +
+                        "Daten → Einstellungen ausblenden.",
+                    module = setOf("krafttraining"),
+                ),
+                Punkt(
+                    "Krafttraining: Links und rechts getrennt zählen. Mit „L/R“ an einer Übung hat jeder Satz zwei Felder für die " +
+                        "Wiederholungen, einseitige Übungen wie einarmiges Rudern oder Bulgarian Split Squat starten gleich so. " +
+                        "Die Übungsansicht vergleicht beide Seiten und meldet, wenn eine Seite deutlich zurückliegt.",
+                    module = setOf("krafttraining"),
+                ),
+            ),
+        ),
+        Version(
+            60, "1.30.0",
+            listOf(
+                Punkt(
+                    "Brennholz, Feuer: Reagierst du nicht auf die Nachlegen-Erinnerung, kommt nach 5 Minuten eine zweite. " +
+                        "Kommt dann 10 Minuten lang wieder nichts, gilt das Feuer als aus und die Erinnerungen hören auf. " +
+                        "Brennt es doch noch, setzt „Brennt noch“ es fort. Abschalten kannst du das unter „Zeiten“.",
+                    module = setOf("brennholz"),
+                ),
+                Punkt(
+                    "Brennholz, Feuer: Neues Nachlegeprotokoll unten im Reiter. Es zeigt nach Tagen, wann angezündet, " +
+                        "nachgelegt (mit Scheiten oder Litern), erinnert und gelöscht wurde.",
+                    module = setOf("brennholz"),
+                ),
+            ),
+        ),
+        Version(
             59, "1.29.0",
             listOf(
                 Punkt(
