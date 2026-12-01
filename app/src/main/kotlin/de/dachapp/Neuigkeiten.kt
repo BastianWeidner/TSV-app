@@ -39,6 +39,29 @@ object Neuigkeiten {
 
     val LISTE: List<Version> = listOf(
         Version(
+            61, "1.31.0",
+            listOf(
+                Punkt(
+                    "Krafttraining: Neuer Reiter „Mobil“ für Aufwärmen, Dehnen und Stabilisierung. Fertige Abläufe " +
+                        "(z. B. Rumpf-Basis, Dehnen Beine & Rücken) oder eigene zusammenstellen, ein Haltetimer mit Ton führt " +
+                        "durch jede Übung, bei „je Seite“ erst links, dann rechts. Jede Übung zeigt ihre Bewegung als kleine Animation.",
+                    module = setOf("krafttraining"),
+                ),
+                Punkt(
+                    "Krafttraining: Vor dem ersten Satz schlägt die App passendes Aufwärmen vor, nach dem Training passendes " +
+                        "Dehnen. Einheiten und das Stabi-Wochenziel stehen im Rückblick. Reiter und Vorschläge lassen sich unter " +
+                        "Daten → Einstellungen ausblenden.",
+                    module = setOf("krafttraining"),
+                ),
+                Punkt(
+                    "Krafttraining: Links und rechts getrennt zählen. Mit „L/R“ an einer Übung hat jeder Satz zwei Felder für die " +
+                        "Wiederholungen, einseitige Übungen wie einarmiges Rudern oder Bulgarian Split Squat starten gleich so. " +
+                        "Die Übungsansicht vergleicht beide Seiten und meldet, wenn eine Seite deutlich zurückliegt.",
+                    module = setOf("krafttraining"),
+                ),
+            ),
+        ),
+        Version(
             60, "1.30.0",
             listOf(
                 Punkt(
