@@ -39,6 +39,103 @@ object Neuigkeiten {
 
     val LISTE: List<Version> = listOf(
         Version(
+            63, "1.33.0",
+            listOf(
+                Punkt(
+                    "Food & Boost: Abend-Erinnerung. Nach dem Abendessen (zwischen 17 und 20 Uhr eingetragen) oder spätestens " +
+                        "um 20:30 meldet sich die App mit dem, was heute noch offen ist: Kalorien und Protein, dazu ein Tipp, " +
+                        "was noch passt. Zeiten und Schwelle unter Profil → „Abend-Erinnerung“, dort auch ausschaltbar.",
+                    module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: mehr Layouts zum Teilen. Unter „📤 Als Bild teilen“ gibt es jetzt neben dem bisherigen Bild " +
+                        "auch Ringe, Karte (Story), Zeile, Erfolge (erreichte Ziele des Tages) und Woche (7 Tage im Überblick).",
+                    module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: Mikro-Score. Ein Wert von 0 bis 100 % für Vitamine und Mineralstoffe: die 12 wichtigsten " +
+                        "zählen 80 %, der Rest 20 %. Steht über der Vitamin-Liste und auf den Teilen-Bildern.",
+                    module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: Aufbau oder Diät. Bitte unter Profil → Ziel einstellen, ob du aufbaust („Zunehmen (Aufbau)“) " +
+                        "oder Diät machst („Abnehmen (Diät)“). Im Aufbau ist das Kalorienziel ein Mindestwert, in der Diät ein " +
+                        "Höchstwert. Rückblick, Erfolge und Teilen-Bilder werten danach aus.",
+                    module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Krafttraining: Training als Bild teilen. Im fertigen Training „📤 Als Bild teilen“, mit Muskelkörper " +
+                        "(hell = mitgearbeitet, kräftig = einmal trainiert, dunkel = doppelt), Dauer, Sätzen, Volumen und Bestleistung. " +
+                        "Vier Layouts: Hell, Dunkel, Sticker, Quadrat.",
+                    module = setOf("krafttraining"),
+                ),
+                Punkt(
+                    "Krafttraining: Mehr Zeit im Mobil-Ablauf. Vor jeder Übung bleiben jetzt 10 Sekunden zum Einnehmen der " +
+                        "Position, beim Seitenwechsel 5 Sekunden.",
+                    module = setOf("krafttraining"),
+                ),
+            ),
+        ),
+        Version(
+            62, "1.32.0",
+            listOf(
+                Punkt(
+                    "Food & Boost: Aktivität aus Samsung Health. Unter Profil → „Aktivität aus Samsung Health“ verbinden, " +
+                        "dann hebt Bewegung (Kalorien, Schritte) dein Kalorienziel an. Alles bleibt auf dem Handy.",
+                    varianten = setOf("ela"), module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: Der Ruheumsatz von Samsung Health steht neben der eigenen Rechnung, mit Empfehlung, welcher " +
+                        "besser passt. Du wählst, welcher gilt. Gewicht aus Samsung Health lässt sich ins Profil übernehmen.",
+                    varianten = setOf("ela"), module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: Neues Ziel unter Profil → Tagesziele: Zunehmen, Halten oder Abnehmen, mit einstellbarem " +
+                        "Überschuss oder Defizit pro Tag. Der Rückblick sagt, wie viel zum Zunehmen noch fehlt.",
+                    module = setOf("tracker"),
+                ),
+            ),
+        ),
+        Version(
+            61, "1.31.0",
+            listOf(
+                Punkt(
+                    "Krafttraining: Neuer Reiter „Mobil“ für Aufwärmen, Dehnen und Stabilisierung. Fertige Abläufe " +
+                        "(z. B. Rumpf-Basis, Dehnen Beine & Rücken) oder eigene zusammenstellen, ein Haltetimer mit Ton führt " +
+                        "durch jede Übung, bei „je Seite“ erst links, dann rechts. Jede Übung zeigt ihre Bewegung als kleine Animation.",
+                    module = setOf("krafttraining"),
+                ),
+                Punkt(
+                    "Krafttraining: Vor dem ersten Satz schlägt die App passendes Aufwärmen vor, nach dem Training passendes " +
+                        "Dehnen. Einheiten und das Stabi-Wochenziel stehen im Rückblick. Reiter und Vorschläge lassen sich unter " +
+                        "Daten → Einstellungen ausblenden.",
+                    module = setOf("krafttraining"),
+                ),
+                Punkt(
+                    "Krafttraining: Links und rechts getrennt zählen. Mit „L/R“ an einer Übung hat jeder Satz zwei Felder für die " +
+                        "Wiederholungen, einseitige Übungen wie einarmiges Rudern oder Bulgarian Split Squat starten gleich so. " +
+                        "Die Übungsansicht vergleicht beide Seiten und meldet, wenn eine Seite deutlich zurückliegt.",
+                    module = setOf("krafttraining"),
+                ),
+            ),
+        ),
+        Version(
+            60, "1.30.0",
+            listOf(
+                Punkt(
+                    "Brennholz, Feuer: Reagierst du nicht auf die Nachlegen-Erinnerung, kommt nach 5 Minuten eine zweite. " +
+                        "Kommt dann 10 Minuten lang wieder nichts, gilt das Feuer als aus und die Erinnerungen hören auf. " +
+                        "Brennt es doch noch, setzt „Brennt noch“ es fort. Abschalten kannst du das unter „Zeiten“.",
+                    module = setOf("brennholz"),
+                ),
+                Punkt(
+                    "Brennholz, Feuer: Neues Nachlegeprotokoll unten im Reiter. Es zeigt nach Tagen, wann angezündet, " +
+                        "nachgelegt (mit Scheiten oder Litern), erinnert und gelöscht wurde.",
+                    module = setOf("brennholz"),
+                ),
+            ),
+        ),
+        Version(
             59, "1.29.0",
             listOf(
                 Punkt(
