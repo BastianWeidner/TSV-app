@@ -39,6 +39,44 @@ object Neuigkeiten {
 
     val LISTE: List<Version> = listOf(
         Version(
+            63, "1.33.0",
+            listOf(
+                Punkt(
+                    "Food & Boost: Abend-Erinnerung. Nach dem Abendessen (zwischen 17 und 20 Uhr eingetragen) oder spätestens " +
+                        "um 20:30 meldet sich die App mit dem, was heute noch offen ist: Kalorien und Protein, dazu ein Tipp, " +
+                        "was noch passt. Zeiten und Schwelle unter Profil → „Abend-Erinnerung“, dort auch ausschaltbar.",
+                    module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: mehr Layouts zum Teilen. Unter „📤 Als Bild teilen“ gibt es jetzt neben dem bisherigen Bild " +
+                        "auch Ringe, Karte (Story), Zeile, Erfolge (erreichte Ziele des Tages) und Woche (7 Tage im Überblick).",
+                    module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: Mikro-Score. Ein Wert von 0 bis 100 % für Vitamine und Mineralstoffe: die 12 wichtigsten " +
+                        "zählen 80 %, der Rest 20 %. Steht über der Vitamin-Liste und auf den Teilen-Bildern.",
+                    module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: Aufbau oder Diät. Bitte unter Profil → Ziel einstellen, ob du aufbaust („Zunehmen (Aufbau)“) " +
+                        "oder Diät machst („Abnehmen (Diät)“). Im Aufbau ist das Kalorienziel ein Mindestwert, in der Diät ein " +
+                        "Höchstwert. Rückblick, Erfolge und Teilen-Bilder werten danach aus.",
+                    module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Krafttraining: Training als Bild teilen. Im fertigen Training „📤 Als Bild teilen“, mit Muskelkörper " +
+                        "(hell = mitgearbeitet, kräftig = einmal trainiert, dunkel = doppelt), Dauer, Sätzen, Volumen und Bestleistung. " +
+                        "Vier Layouts: Hell, Dunkel, Sticker, Quadrat.",
+                    module = setOf("krafttraining"),
+                ),
+                Punkt(
+                    "Krafttraining: Mehr Zeit im Mobil-Ablauf. Vor jeder Übung bleiben jetzt 10 Sekunden zum Einnehmen der " +
+                        "Position, beim Seitenwechsel 5 Sekunden.",
+                    module = setOf("krafttraining"),
+                ),
+            ),
+        ),
+        Version(
             62, "1.32.0",
             listOf(
                 Punkt(
