@@ -48,11 +48,14 @@ object Erinnerungen {
     fun anEmpfaenger(c: Context, empfaenger: Class<*>, aktion: String, nr: Int): PendingIntent =
         PendingIntent.getBroadcast(c, nr, Intent(c, empfaenger).setAction(aktion), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
-    /** Benachrichtigung zeigen (nichts, wenn nicht erlaubt). [langtext] erscheint aufgeklappt. */
+    /**
+     * Benachrichtigung zeigen (nichts, wenn nicht erlaubt). [langtext] erscheint aufgeklappt. [leise]: eine schon
+     * sichtbare Meldung nur aktualisieren, ohne Ton und Vibration.
+     */
     @SuppressLint("MissingPermission")
     fun melden(
         c: Context, kanal: String, nr: Int, titel: String, text: String, unterApp: String,
-        langtext: String? = null, knoepfe: List<Knopf> = emptyList(), alarm: Boolean = false,
+        langtext: String? = null, knoepfe: List<Knopf> = emptyList(), alarm: Boolean = false, leise: Boolean = false,
     ) {
         if (!erlaubt(c)) return
         val b = NotificationCompat.Builder(c, kanal)
@@ -62,6 +65,7 @@ object Erinnerungen {
             .setAutoCancel(true)
             .setPriority(if (alarm) NotificationCompat.PRIORITY_HIGH else NotificationCompat.PRIORITY_DEFAULT)
         if (alarm) b.setCategory(NotificationCompat.CATEGORY_ALARM)
+        if (leise) b.setOnlyAlertOnce(true).setSilent(true)
         langtext?.let { b.setStyle(NotificationCompat.BigTextStyle().bigText(it)) }
         knoepfe.forEach { b.addAction(0, it.text, it.aktion) }
         oeffnen(c, unterApp, nr + 1)?.let { b.setContentIntent(it) }

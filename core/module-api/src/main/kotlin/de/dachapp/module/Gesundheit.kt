@@ -1,0 +1,54 @@
+package de.dachapp.module
+
+import android.content.Context
+import android.content.Intent
+import java.time.LocalDate
+
+/**
+ * Gesundheitsdaten des Handys (Health Connect, gespeist z. B. von Samsung Health), nur lesend und ohne Internet.
+ * Nur die Variante „ela“ setzt [quelle] beim Start (Modul core/gesundheit); in allen anderen Varianten bleibt sie
+ * null, und die Unter-Apps zeigen nichts davon. So hängt nur die Ela-APK von Health Connect ab.
+ */
+object Gesundheit {
+    @Volatile var quelle: Gesundheitsquelle? = null
+}
+
+interface Gesundheitsquelle {
+    enum class Status { NICHT_VERFUEGBAR, UPDATE_NOETIG, BEREIT }
+
+    /** Anzeigename, z. B. „Health Connect“. */
+    val name: String
+
+    fun status(context: Context): Status
+
+    /** Intent für die Freigabe-Abfrage (mit startActivityForResult starten, danach [erlaubt] neu lesen). */
+    fun erlaubnisIntent(context: Context): Intent
+
+    /** Intent, der Health Connect öffnet bzw. installiert/aktualisiert. */
+    fun oeffnenIntent(context: Context): Intent
+
+    /** Freigegebene Datenarten (Teilmenge von [Datenart]). */
+    suspend fun erlaubt(context: Context): Set<Datenart>
+
+    /** Ein Eintrag je Tag von [von] bis einschließlich [bis] (Gerätezeitzone), nur mit freigegebenen Daten. */
+    suspend fun tage(context: Context, von: LocalDate, bis: LocalDate): List<Gesundheitstag>
+
+    /** Zuletzt gespeicherter Ruheumsatz in kcal pro Tag (z. B. aus der Körperanalyse der Uhr). */
+    suspend fun ruheumsatz(context: Context): Messwert?
+
+    /** Zuletzt gespeichertes Körpergewicht in kg. */
+    suspend fun gewicht(context: Context): Messwert?
+}
+
+enum class Datenart { AKTIVE_KALORIEN, GESAMTE_KALORIEN, RUHEUMSATZ, SCHRITTE, GEWICHT }
+
+/** Tageswerte; null = nicht freigegeben oder nichts gespeichert. */
+data class Gesundheitstag(
+    val datum: LocalDate,
+    val aktivKcal: Double? = null,
+    val gesamtKcal: Double? = null,
+    val schritte: Long? = null,
+)
+
+/** Messwert mit Zeitpunkt in ms. */
+data class Messwert(val wert: Double, val zeit: Long)
