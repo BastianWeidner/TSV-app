@@ -39,6 +39,27 @@ object Neuigkeiten {
 
     val LISTE: List<Version> = listOf(
         Version(
+            64, "1.34.0",
+            listOf(
+                Punkt(
+                    "Krafttraining: Dreimal so viele Mobil-Übungen (141 statt 46), alle mit Bild, fast alle ohne Gerät. " +
+                        "Dazu 21 fertige Abläufe, z. B. „Aufwärmen leise, ohne Springen“, „Schreibtisch-Pause“, „Vor dem Schlafen“ " +
+                        "und „Gleichgewicht“.",
+                    module = setOf("krafttraining"),
+                ),
+                Punkt(
+                    "Krafttraining: Vorschläge zum Aufwärmen, Dehnen und für Stabi passen sich an das Training und das Ziel " +
+                        "deines Trainingsplans an und wechseln sich ab. Gefällt einer nicht: „🔀 Mischen“.",
+                    module = setOf("krafttraining"),
+                ),
+                Punkt(
+                    "Krafttraining: Unter Daten → Einstellungen → „Was hab ich da?“ Band, Kettlebell oder Bank anhaken. " +
+                        "Ohne Haken gibt es nur Übungen ohne Gerät, in fertigen Abläufen wird Fehlendes ersetzt.",
+                    module = setOf("krafttraining"),
+                ),
+            ),
+        ),
+        Version(
             63, "1.33.0",
             listOf(
                 Punkt(
