@@ -39,6 +39,32 @@ object Neuigkeiten {
 
     val LISTE: List<Version> = listOf(
         Version(
+            65, "1.35.0",
+            listOf(
+                Punkt(
+                    "Food & Boost: Daten deiner Galaxy Watch über Samsung Health und Health Connect. Unter Profil → " +
+                        "„Aktivität aus Samsung Health“ verbinden und „Im Hintergrund lesen“ erlauben, dann holt die App die " +
+                        "Werte jeden Morgen von selbst ab. Alles bleibt auf dem Handy.",
+                    varianten = setOf(DACH), module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: Die Werte aus Samsung Health kommen jetzt jeden Morgen von selbst, wenn du unter Profil → " +
+                        "„Aktivität aus Samsung Health“ das Lesen im Hintergrund erlaubst.",
+                    varianten = setOf("ela"), module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: Neuer Abschnitt „⌚ Uhr“ im Essen-Tab: Aktiv-, Ruhe- und Gesamtkalorien getrennt, dazu " +
+                        "Schritte. Im Profil stehen die letzten 7 Tage. Krafttraining aus der App zählt nicht doppelt.",
+                    varianten = setOf(DACH, "ela"), module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: Die Werte der Uhr werden jetzt als Verlauf gespeichert, so sieht auch der Jahresrückblick " +
+                        "deine Aktivität.",
+                    varianten = setOf(DACH, "ela"), module = setOf("tracker"),
+                ),
+            ),
+        ),
+        Version(
             64, "1.34.0",
             listOf(
                 Punkt(
