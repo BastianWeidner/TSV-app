@@ -6,8 +6,8 @@ import java.time.LocalDate
 
 /**
  * Gesundheitsdaten des Handys (Health Connect, gespeist z. B. von Samsung Health), nur lesend und ohne Internet.
- * Nur die Variante „ela“ setzt [quelle] beim Start (Modul core/gesundheit); in allen anderen Varianten bleibt sie
- * null, und die Unter-Apps zeigen nichts davon. So hängt nur die Ela-APK von Health Connect ab.
+ * Die Varianten „ela“ und (seit 1.35.0) „alle“ setzen [quelle] beim Start des Prozesses (Modul core/gesundheit,
+ * auch wenn nur ein Wecker die App weckt); in „gym“ und „schwimmen“ bleibt sie null, und die Unter-Apps zeigen nichts davon.
  */
 object Gesundheit {
     @Volatile var quelle: Gesundheitsquelle? = null
@@ -38,6 +38,14 @@ interface Gesundheitsquelle {
 
     /** Zuletzt gespeichertes Körpergewicht in kg. */
     suspend fun gewicht(context: Context): Messwert?
+
+    enum class Hintergrund { NICHT_MOEGLICH, NICHT_ERLAUBT, ERLAUBT }
+
+    /**
+     * Darf die App ohne geöffnetes Fenster lesen (täglicher Import per Wecker)? NICHT_MOEGLICH: Health Connect auf
+     * diesem Handy kennt das noch nicht, dann wird nur beim Öffnen gelesen.
+     */
+    suspend fun hintergrund(context: Context): Hintergrund = Hintergrund.NICHT_MOEGLICH
 }
 
 enum class Datenart { AKTIVE_KALORIEN, GESAMTE_KALORIEN, RUHEUMSATZ, SCHRITTE, GEWICHT }
