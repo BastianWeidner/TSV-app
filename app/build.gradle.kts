@@ -14,14 +14,15 @@ val keystoreProps = Properties().apply {
 
 android {
     namespace = "de.dachapp"
-    compileSdk = 36
+    compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "de.dachapp"
         minSdk = 29
         targetSdk = 35
-        versionCode = 59
-        versionName = "1.29.0"
+        versionCode = 67
+        versionName = "1.37.0"
     }
 
     // Einzige Variante "schwimmen" (App-ID de.dachapp.schwimmen): Schwimmkurs, Schwimmgruppen, Schwimmleitung.

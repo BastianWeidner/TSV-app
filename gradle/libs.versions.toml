@@ -1,17 +1,18 @@
 [versions]
-agp = "8.11.1"
-kotlin = "2.2.21"
-kotlinxSerialization = "1.9.0"
-composeBom = "2025.07.00"
-activityCompose = "1.10.1"
-coreKtx = "1.16.0"
-lifecycle = "2.9.1"
+agp = "9.5.3"
+kotlin = "2.5.0"
+kotlinxSerialization = "1.13.0"
+composeBom = "2026.12.00"
+activityCompose = "1.13.1"
+coreKtx = "1.20.0"
+lifecycle = "2.11.1"
 junit = "4.13.2"
-camerax = "1.4.2"
+camerax = "1.7.0"
 mlkitBarcode = "17.3.0"
 mlkitText = "16.0.1"
-playServicesLocation = "21.3.0"
-zxing = "3.5.3"
+playServicesLocation = "21.4.0"
+zxing = "3.6.0"
+healthConnect = "1.1.0"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -32,6 +33,7 @@ androidx-camera-view = { module = "androidx.camera:camera-view", version.ref = "
 mlkit-barcode-scanning = { module = "com.google.mlkit:barcode-scanning", version.ref = "mlkitBarcode" }
 mlkit-text-recognition = { module = "com.google.mlkit:text-recognition", version.ref = "mlkitText" }
 play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "playServicesLocation" }
+androidx-health-connect = { module = "androidx.health.connect:connect-client", version.ref = "healthConnect" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 
 [plugins]

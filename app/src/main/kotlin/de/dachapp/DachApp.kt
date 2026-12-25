@@ -11,7 +11,6 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.horizontalScroll
@@ -36,10 +35,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Backup
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Insights
-import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
@@ -48,7 +46,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -68,7 +65,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -83,7 +79,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /** Pseudo-ID der Sicherungsseite (keine Unter-App heißt so). */
-private const val SICHERUNG = "__sicherung"
+private const val SICHERUNG = de.dachapp.module.Gesamtsicherung.SEITE
+
+/** Pseudo-ID der Einstellungsseite (seit 1.36.0). */
+private const val EINSTELLUNGEN = "__einstellungen"
 
 /** Pseudo-ID der Profilseite (gemeinsame Personendaten). */
 private const val PROFIL = "__profil"
@@ -103,7 +102,7 @@ fun DachApp(modules: List<SubApp>, start: String? = null, startNr: Int = 0) {
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     // Aus einer Benachrichtigung oder einem Widget geöffnet: gleich die passende Unter-App zeigen.
     LaunchedEffect(start, startNr) {
-        if (start != null && (modules.any { it.id == start } || (istRueckblick(start) && WochenWecker.aktiv(modules)))) openId = start
+        if (start != null && (modules.any { it.id == start } || start == SICHERUNG || (istRueckblick(start) && WochenWecker.aktiv(modules)))) openId = start
     }
 
     AnimatedContent(
@@ -127,9 +126,9 @@ fun DachApp(modules: List<SubApp>, start: String? = null, startNr: Int = 0) {
         } else if (id == PROFIL) {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 Box(Modifier.fillMaxSize().background(farbSchimmer()).safeDrawingPadding()) {
-                    BackHandler { openId = null }
+                    BackHandler { openId = EINSTELLUNGEN }
                     PersonendatenScreen(
-                        onBack = { openId = null },
+                        onBack = { openId = EINSTELLUNGEN },
                         nutzer = modules.filter { it.id in NUTZEN_PERSONENDATEN }.joinToString(" und ") { it.title },
                     )
                 }
@@ -137,11 +136,22 @@ fun DachApp(modules: List<SubApp>, start: String? = null, startNr: Int = 0) {
         } else if (id == SICHERUNG) {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 Box(Modifier.fillMaxSize().background(farbSchimmer()).safeDrawingPadding()) {
-                    SicherungScreen(modules, onBack = { openId = null })
+                    SicherungScreen(modules, onBack = { openId = EINSTELLUNGEN })
+                }
+            }
+        } else if (id == EINSTELLUNGEN) {
+            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                Box(Modifier.fillMaxSize().background(farbSchimmer()).safeDrawingPadding()) {
+                    EinstellungenScreen(
+                        modules,
+                        onBack = { openId = null },
+                        onProfil = if (modules.any { it.id in NUTZEN_PERSONENDATEN }) ({ openId = PROFIL }) else null,
+                        onSicherung = { openId = SICHERUNG },
+                    )
                 }
             }
         } else if (open != null) {
-            val info = ModulInfos.zu(open.id, open.description)
+            val info = ModulInfos.zu(open)
             DachTheme(info.farbe) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     Box(Modifier.fillMaxSize().background(farbSchimmer()).safeDrawingPadding()) {
@@ -155,8 +165,7 @@ fun DachApp(modules: List<SubApp>, start: String? = null, startNr: Int = 0) {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 Box(Modifier.safeDrawingPadding()) {
                     Overview(
-                        modules, onOpen = { openId = it.id }, onSicherung = { openId = SICHERUNG },
-                        onProfil = if (modules.any { it.id in NUTZEN_PERSONENDATEN }) ({ openId = PROFIL }) else null,
+                        modules, onOpen = { openId = it.id }, onEinstellungen = { openId = EINSTELLUNGEN }, onSicherung = { openId = SICHERUNG },
                         onWoche = if (WochenWecker.aktiv(modules)) ({ a -> openId = if (a == null) WOCHE else rueckblickZiel(a) }) else null,
                     )
                 }
@@ -166,7 +175,7 @@ fun DachApp(modules: List<SubApp>, start: String? = null, startNr: Int = 0) {
 }
 
 /** Merkt sich dauerhaft, welche Unter-Apps in der Übersicht ausgeblendet sind. Ihre Daten bleiben unberührt. */
-private class Ausgeblendet(context: Context) {
+internal class Ausgeblendet(context: Context) {
     private val prefs = context.getSharedPreferences("dach_uebersicht", Context.MODE_PRIVATE)
 
     fun laden(): Set<String> = prefs.getStringSet(KEY, emptySet()).orEmpty().toSet()
@@ -188,20 +197,18 @@ private fun gruss(): String = when (LocalTime.now().hour) {
 }
 
 /** versionName aus dem installierten Paket (gilt so für alle Varianten, ohne BuildConfig). */
-private fun appVersion(context: android.content.Context): String? = runCatching {
+internal fun appVersion(context: android.content.Context): String? = runCatching {
     context.packageManager.getPackageInfo(context.packageName, 0).versionName
 }.getOrNull()
 
 @Composable
 private fun Overview(
-    modules: List<SubApp>, onOpen: (SubApp) -> Unit, onSicherung: () -> Unit, onProfil: (() -> Unit)? = null, onWoche: ((de.dachapp.module.Rueckblickart?) -> Unit)? = null,
+    modules: List<SubApp>, onOpen: (SubApp) -> Unit, onEinstellungen: () -> Unit, onSicherung: () -> Unit = {}, onWoche: ((de.dachapp.module.Rueckblickart?) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val speicher = remember(context) { Ausgeblendet(context.applicationContext) }
     var ausgeblendet by remember { mutableStateOf(speicher.laden()) }
-    var einstellungen by rememberSaveable { mutableStateOf(false) }
     var infoId by rememberSaveable { mutableStateOf<String?>(null) }
-    var feedback by rememberSaveable { mutableStateOf(false) }
     // „Was ist neu“ (Wunsch Bastian 2026-11-19): nach einem Update einmal zeigen, siehe Neuigkeiten.kt.
     var neuigkeiten by remember { mutableStateOf<List<de.dachapp.module.WasIstNeu.Version>?>(null) }
     var neuNachUpdate by remember { mutableStateOf(false) }
@@ -211,15 +218,17 @@ private fun Overview(
     }
     // Updates aus dem Drive-Ordner (Wunsch Bastian 2026-11-19), siehe Aktualisierung.kt.
     var update by remember { mutableStateOf<Aktualisierung.Fund?>(null) }
-    var updateDialog by rememberSaveable { mutableStateOf(false) }
     var updateMeldung by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) { update = withContext(Dispatchers.IO) { Aktualisierung.beimStart(context.applicationContext) } }
     val sichtbar = modules.filter { it.id !in ausgeblendet }
     var heute by remember { mutableStateOf<List<Pair<SubApp, String>>>(emptyList()) }
+    // Warnung, wenn die automatische Sicherung fehlschlug oder hängt (seit 1.37.0), siehe Sicherungswarnung.
+    var sicherungHinweis by remember { mutableStateOf<String?>(null) }
     // Heute-Zeile: jede Unter-App darf einen kurzen Hinweis liefern; jede Minute neu.
     LaunchedEffect(sichtbar) {
         while (true) {
             heute = withContext(Dispatchers.IO) { sichtbar.mapNotNull { m -> runCatching { m.heute(context.applicationContext) }.getOrNull()?.let { m to it } } }
+            sicherungHinweis = withContext(Dispatchers.IO) { runCatching { de.dachapp.module.Gesamtsicherung.hinweis(context.applicationContext) }.getOrNull() }
             delay(60_000)
         }
     }
@@ -251,16 +260,8 @@ private fun Overview(
                             Icon(Icons.Outlined.Insights, contentDescription = "Rückblick")
                         }
                     }
-                    if (onProfil != null) {
-                        FilledTonalIconButton(onClick = onProfil, modifier = Modifier.padding(end = 8.dp)) {
-                            Icon(Icons.Outlined.Person, contentDescription = "Profil (Körperdaten)")
-                        }
-                    }
-                    FilledTonalIconButton(onClick = onSicherung, modifier = Modifier.padding(end = 8.dp)) {
-                        Icon(Icons.Outlined.Backup, contentDescription = "Sicherung")
-                    }
-                    FilledTonalIconButton(onClick = { einstellungen = true }) {
-                        Icon(Icons.Outlined.Settings, contentDescription = "Module ein- und ausblenden")
+                    FilledTonalIconButton(onClick = onEinstellungen) {
+                        Icon(Icons.Outlined.Settings, contentDescription = "Einstellungen")
                     }
                 }
             }
@@ -275,9 +276,16 @@ private fun Overview(
             // Am letzten und ersten Tag eines Zeitraums (Woche: sonntags und montags) lädt ein Chip zum Rückblick ein.
             val rueckblickArt = java.time.LocalDate.now().let { d -> (de.dachapp.module.Zeitraum.endenAm(d) + de.dachapp.module.Zeitraum.beginnenAm(d)).maxByOrNull { it.ordinal } }
             val rueckblickTag = onWoche != null && rueckblickArt != null
-            if (heute.isNotEmpty() || rueckblickTag) {
+            if (heute.isNotEmpty() || rueckblickTag || sicherungHinweis != null) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        sicherungHinweis?.let { text ->
+                            AssistChip(
+                                onClick = onSicherung,
+                                label = { Text(text, maxLines = 1) },
+                                leadingIcon = { Icon(Icons.Filled.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(18.dp)) },
+                            )
+                        }
                         if (rueckblickTag && onWoche != null) {
                             AssistChip(
                                 onClick = { onWoche(rueckblickArt) },
@@ -286,7 +294,7 @@ private fun Overview(
                             )
                         }
                         heute.forEach { (m, text) ->
-                            val info = ModulInfos.zu(m.id, m.description)
+                            val info = ModulInfos.zu(m)
                             AssistChip(
                                 onClick = { onOpen(m) },
                                 label = { Text(text, maxLines = 1) },
@@ -328,18 +336,7 @@ private fun Overview(
                     )
                 }
             }
-            // Freiwilliges Feedback (Wunsch Bastian 2026-11-19): öffnet nur eine vorbereitete Mail, siehe Feedback.kt.
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-                    WasIstNeuKnopf(onClick = { neuNachUpdate = false; neuigkeiten = Neuigkeiten.alle(context, modules) })
-                    FeedbackKnopf(onClick = { feedback = true })
-                }
-            }
         }
-    }
-
-    if (updateDialog) {
-        UpdateDialog(onFund = { update = it; updateMeldung = null }, onSchliessen = { updateDialog = false })
     }
 
     neuigkeiten?.let { liste ->
@@ -350,12 +347,8 @@ private fun Overview(
         }
     }
 
-    if (feedback) {
-        FeedbackDialog(stringResource(R.string.app_name), appVersion(context), sichtbar) { feedback = false }
-    }
-
     modules.firstOrNull { it.id == infoId }?.let { module ->
-        val info = ModulInfos.zu(module.id, module.description)
+        val info = ModulInfos.zu(module)
         // Der Dialog trägt schon die Farbe der Unter-App.
         DachTheme(info.farbe) {
             AlertDialog(
@@ -369,47 +362,6 @@ private fun Overview(
                 dismissButton = { TextButton(onClick = { infoId = null }) { Text("Schließen") } },
             )
         }
-    }
-
-    if (einstellungen) {
-        AlertDialog(
-            onDismissRequest = { einstellungen = false },
-            icon = { Icon(Icons.Outlined.Settings, contentDescription = null) },
-            title = { Text("Module in der Übersicht") },
-            text = {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
-                    Text(
-                        "Ausgeblendete Module verschwinden nur aus der Übersicht, ihre Daten bleiben erhalten.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(bottom = 8.dp),
-                    )
-                    modules.forEach { module ->
-                        val an = module.id !in ausgeblendet
-                        val umschalten = {
-                            ausgeblendet = if (an) ausgeblendet + module.id else ausgeblendet - module.id
-                            speicher.speichern(ausgeblendet)
-                        }
-                        Row(
-                            Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 56.dp)
-                                .clickable(role = Role.Switch, onClick = umschalten),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            ModulSymbol(ModulInfos.zu(module.id, module.description), groesse = 40.dp)
-                            Text(
-                                module.title,
-                                style = MaterialTheme.typography.bodyLarge,
-                                modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
-                            )
-                            Switch(checked = an, onCheckedChange = { umschalten() })
-                        }
-                    }
-                }
-            },
-            confirmButton = { TextButton(onClick = { einstellungen = false }) { Text("Fertig") } },
-            dismissButton = { TextButton(onClick = { einstellungen = false; updateDialog = true }) { Text("Updates") } },
-        )
     }
 }
 
@@ -434,7 +386,7 @@ private fun kachelVerlauf(farbe: Color): Brush {
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun ModulKachel(module: SubApp, onOpen: () -> Unit, onInfo: () -> Unit) {
-    val info = ModulInfos.zu(module.id, module.description)
+    val info = ModulInfos.zu(module)
     val form = RoundedCornerShape(30.dp)
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
@@ -483,7 +435,7 @@ private fun ModulKachel(module: SubApp, onOpen: () -> Unit, onInfo: () -> Unit) 
 
 /** Kleines Symbol in der Kachel-Optik, für Dialoge und Listen. */
 @Composable
-private fun ModulSymbol(info: ModulInfo, groesse: Dp) {
+internal fun ModulSymbol(info: ModulInfo, groesse: Dp) {
     Box(
         Modifier
             .size(groesse)

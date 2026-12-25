@@ -25,6 +25,10 @@ import java.time.format.DateTimeFormatter
  */
 object Gesamtsicherung {
     const val BEHALTEN = 7
+    /** Ziel für Benachrichtigungen („unterApp“-Extra): öffnet die Sicherungsseite der Übersicht. */
+    const val SEITE = "__sicherung"
+    private const val KANAL = "dach_sicherung"
+    private const val MELDUNG_NR = 74_010
     private const val JOB_ID = 74_001
     private const val PREFS = "dach_sicherung"
     private val stempel = DateTimeFormatter.ofPattern("yyyy-MM-dd-HHmm")
@@ -36,6 +40,8 @@ object Gesamtsicherung {
         val letzteZeit: Long,
         val letzteMeldung: String,
         val letzteOk: Boolean,
+        /** Seit wann automatisch mit Ziel gesichert wird (für die Warnung „nicht gelaufen“), 0 = unbekannt. */
+        val seit: Long = 0L,
     )
 
     private fun prefs(c: Context) = c.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -49,6 +55,7 @@ object Gesamtsicherung {
             p.getLong("letzteZeit", 0L),
             p.getString("letzteMeldung", "").orEmpty(),
             p.getBoolean("letzteOk", true),
+            p.getLong("seit", 0L),
         )
     }
 
@@ -62,12 +69,13 @@ object Gesamtsicherung {
         listOfNotNull(alt.datei, alt.ordner).filter { it != datei && it != ordner }.forEach {
             runCatching { c.contentResolver.releasePersistableUriPermission(it, flags) }
         }
-        prefs(c).edit().putString("datei", datei?.toString()).putString("ordner", ordner?.toString()).apply()
+        prefs(c).edit().putString("datei", datei?.toString()).putString("ordner", ordner?.toString())
+            .putLong("seit", System.currentTimeMillis()).apply()
         planen(c)
     }
 
     fun automatischSetzen(c: Context, an: Boolean) {
-        prefs(c).edit().putBoolean("automatisch", an).apply()
+        prefs(c).edit().putBoolean("automatisch", an).putLong("seit", System.currentTimeMillis()).apply()
         planen(c)
     }
 
@@ -143,9 +151,27 @@ object Gesamtsicherung {
                 .onSuccess { teile += "Ordner: $it Dateien gesichert." }
                 .onFailure { ok = false; teile += "Ordner: fehlgeschlagen (${it.message ?: it.javaClass.simpleName})." }
         }
-        prefs(c).edit().putLong("letzteZeit", System.currentTimeMillis()).putString("letzteMeldung", teile.joinToString(" "))
+        val jetzt = System.currentTimeMillis()
+        prefs(c).edit().putLong("letzteZeit", jetzt).putString("letzteMeldung", teile.joinToString(" "))
             .putBoolean("letzteOk", ok).apply()
+        if (ok) {
+            Erinnerungen.weg(c, MELDUNG_NR)
+        } else if (Sicherungswarnung.melden(s.letzteOk, prefs(c).getLong("gemeldet", 0L), jetzt)) {
+            // Varianten ohne Benachrichtigungs-Berechtigung („schwimmen“): melden() tut dann nichts, es bleibt der Hinweis in der Übersicht.
+            Erinnerungen.kanal(c, KANAL, "Sicherung", "Meldet, wenn die automatische Sicherung fehlschlägt")
+            Erinnerungen.melden(
+                c, KANAL, MELDUNG_NR, "Sicherung fehlgeschlagen", teile.joinToString(" "), unterApp = SEITE,
+                langtext = teile.joinToString(" ") + " Antippen öffnet die Sicherung.",
+            )
+            prefs(c).edit().putLong("gemeldet", jetzt).apply()
+        }
         return ok
+    }
+
+    /** Hinweis für die Heute-Zeile der Übersicht, oder null (siehe [Sicherungswarnung]). */
+    fun hinweis(c: Context, jetzt: Long = System.currentTimeMillis()): String? {
+        val s = stand(c)
+        return Sicherungswarnung.hinweis(s.automatisch, s.datei != null || s.ordner != null, s.letzteZeit, s.letzteOk, jetzt, s.seit)
     }
 
     /** Täglichen Job (neu) einplanen oder entfernen. Beim Start der App aufrufen, falls der Job nach Neustart fehlt. */

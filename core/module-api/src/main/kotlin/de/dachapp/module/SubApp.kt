@@ -1,7 +1,11 @@
 package de.dachapp.module
 
 import android.content.Context
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Apps
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 
 /**
  * Vertrag zwischen Dach-App und Unter-App. Jede Unter-App liefert genau ein Objekt, das dieses Interface
@@ -16,6 +20,14 @@ interface SubApp {
 
     /** Ein Satz, wofür die Unter-App da ist. */
     val description: String
+
+    /**
+     * Symbol, Farbe und Infotext für Kachel, Kopf und Info-Dialog der Übersicht (seit 1.36.0 hier statt in
+     * VariantenInfos je Variante, damit eine neue Unter-App sie nur an einer Stelle braucht).
+     */
+    val symbol: ImageVector get() = Icons.Filled.Apps
+    val farbe: Color get() = Color(0xFF757575)
+    val info: String get() = description
 
     /**
      * Oberfläche der Unter-App, bildschirmfüllend. [onExit] führt zurück zur Übersicht.

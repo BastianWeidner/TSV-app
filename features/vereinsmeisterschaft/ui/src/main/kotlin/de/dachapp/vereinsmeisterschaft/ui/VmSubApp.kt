@@ -1,5 +1,9 @@
 package de.dachapp.vereinsmeisterschaft.ui
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
@@ -41,6 +45,12 @@ object VereinsmeisterschaftSubApp : SubApp {
     override val id = "vereinsmeisterschaft"
     override val title = "Vereinsmeisterschaft"
     override val description = "Vereinsmeisterschaft auswerten: Meldungen, Läufe, Zeiten, Urkunden"
+    override val symbol: ImageVector get() = Icons.Filled.EmojiEvents
+    override val farbe = Color(0xFFC62828)
+    override val info =
+        "Vereinsmeisterschaft auswerten. Teilnehmer aus den Schwimmgruppen oder einer Meldeliste holen, Läufe nach " +
+            "Jahrgang und Meldezeit einteilen, Zeiten eintippen, stoppen oder per Excel-Datei einlesen. Wertung je " +
+            "Jahrgang und Geschlecht, Pokale nach Zeitpunkten, Urkunden und Ergebnisliste als PDF, Zeiten zurück an die Schwimmgruppen."
 
     override fun heute(context: Context): String? {
         val v = VmStore.lesenOhneMerken(context)?.aktuelle ?: return null

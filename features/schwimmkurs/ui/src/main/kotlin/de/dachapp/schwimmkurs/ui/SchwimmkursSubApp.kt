@@ -1,5 +1,9 @@
 package de.dachapp.schwimmkurs.ui
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Pool
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import android.content.Context
 import de.dachapp.module.AbzeichenPruefung
 import de.dachapp.module.Pruefling
@@ -28,6 +32,12 @@ object SchwimmkursSubApp : SubApp {
     override val id = "schwimmkurs"
     override val title = "Schwimmkurse"
     override val description = "Kinder aus Excel/CSV übernehmen, Kurse passend befüllen und Einladungen per Mail verschicken."
+    override val symbol: ImageVector get() = Icons.Filled.Pool
+    override val farbe = Color(0xFF1E88E5)
+    override val info =
+        "Schwimmkurse für Kinder verwalten. Anmeldelisten aus Excel oder CSV übernehmen (Spalten werden erkannt und " +
+            "lassen sich umstellen), Kinder passend auf Kurse verteilen, Abzeichen festhalten und Einladungen per " +
+            "Mail verschicken. Alles bleibt auf dem Gerät."
 
     @Composable
     override fun Content(onExit: () -> Unit) {

@@ -7,7 +7,8 @@ plugins {
 
 android {
     namespace = "de.dachapp.module"
-    compileSdk = 36
+    compileSdk = 37
+    compileSdkMinor = 2
     defaultConfig { minSdk = 29 }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -25,6 +26,8 @@ dependencies {
     api(libs.compose.runtime)
     // Für die gemeinsame Pflichtfeld-Markierung (Pflichtfeld.kt).
     api(libs.compose.material3)
+    // Symbol jeder Unter-App für die Übersicht (SubApp.symbol).
+    api(libs.compose.material.icons.extended)
     // Benachrichtigungen (Erinnerungen.kt).
     implementation(libs.androidx.core.ktx)
     testImplementation(libs.junit)

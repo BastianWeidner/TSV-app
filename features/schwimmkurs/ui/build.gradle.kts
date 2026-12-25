@@ -7,7 +7,8 @@ plugins {
 
 android {
     namespace = "de.dachapp.schwimmkurs.ui"
-    compileSdk = 36
+    compileSdk = 37
+    compileSdkMinor = 2
     defaultConfig { minSdk = 29 }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
