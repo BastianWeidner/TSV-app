@@ -48,14 +48,35 @@ interface Gesundheitsquelle {
     suspend fun hintergrund(context: Context): Hintergrund = Hintergrund.NICHT_MOEGLICH
 }
 
-enum class Datenart { AKTIVE_KALORIEN, GESAMTE_KALORIEN, RUHEUMSATZ, SCHRITTE, GEWICHT }
+/** SCHLAF, RUHEPULS und PULS seit 1.37.0 (Erholung von der Uhr); PULS nur für den Ruhepuls im Schlaf als Ersatz. */
+enum class Datenart { AKTIVE_KALORIEN, GESAMTE_KALORIEN, RUHEUMSATZ, SCHRITTE, GEWICHT, SCHLAF, RUHEPULS, PULS }
 
-/** Tageswerte; null = nicht freigegeben oder nichts gespeichert. */
+/**
+ * Tageswerte; null = nicht freigegeben oder nichts gespeichert. [schlaf]: die längste Schlafphase, die an diesem Tag
+ * endet (also die Nacht davor). [ruhepuls]: Ruhepuls der Uhr, sonst ([ruhepulsAusSchlaf]) aus dem Puls in dieser Nacht.
+ */
 data class Gesundheitstag(
     val datum: LocalDate,
     val aktivKcal: Double? = null,
     val gesamtKcal: Double? = null,
     val schritte: Long? = null,
+    val schlaf: Schlafphase? = null,
+    val ruhepuls: Double? = null,
+    val ruhepulsAusSchlaf: Boolean = false,
+)
+
+/**
+ * Eine Nacht: Zeiten in ms, Minuten geschlafen (ohne Wachphasen) und, wenn die Uhr Schlafstadien liefert, Minuten je
+ * Stadium (sonst null).
+ */
+data class Schlafphase(
+    val von: Long,
+    val bis: Long,
+    val schlafMin: Int,
+    val tiefMin: Int? = null,
+    val remMin: Int? = null,
+    val leichtMin: Int? = null,
+    val wachMin: Int? = null,
 )
 
 /** Messwert mit Zeitpunkt in ms. */

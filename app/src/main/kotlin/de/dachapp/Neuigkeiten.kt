@@ -39,6 +39,68 @@ object Neuigkeiten {
 
     val LISTE: List<Version> = listOf(
         Version(
+            67, "1.37.0",
+            listOf(
+                Punkt(
+                    "Food & Boost: Schlaf und Ruhepuls von deiner Uhr. Im Essen-Tab zeigt „Erholung“ die letzte Nacht mit " +
+                        "Tief- und REM-Schlaf und deinen Ruhepuls gegen deinen eigenen Schnitt, dazu eine Ampel mit Tipp fürs " +
+                        "Training. Die Übersicht zeigt das morgens oben mit. Einmal unter Profil → „Aktivität aus Samsung Health“ " +
+                        "auf „Schlaf und Puls freigeben“ tippen.",
+                    varianten = setOf(DACH, "ela"), module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: Der tägliche Import der Uhr läuft jetzt gegen 9 Uhr statt 5:30, damit die Nacht schon " +
+                        "dabei ist. Der Rückblick zeigt Ø Schlaf und Ø Ruhepuls.",
+                    varianten = setOf(DACH, "ela"), module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: Barcode-Datenbank auf Stand Dezember 2026 (Open Food Facts): rund 7.300 Produkte mehr, " +
+                        "jetzt knapp 322.000, und bei etwa 35.000 Produkten aktuellere Nährwerte oder Namen. McDonald's ist nicht mehr drin.",
+                    module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Food & Boost: Neues Standardsortiment mit gut 50 gängigen Supplements, Proteinen und Boostern ohne Marke " +
+                        "(Vitamine, Mineralstoffe, Omega-3, Protein, Sport, Booster, Schlaf und Ruhe). Zu finden unter „Eintragen“ " +
+                        "bei Supplements, beim Suchen und beim Einnahmeplan. Zu jedem Stoff stehen Höchstmengen von EFSA und BfR, " +
+                        "Eisen warnt jetzt ab 40 mg am Tag.",
+                    module = setOf("tracker"),
+                ),
+                Punkt(
+                    "Sicherung: Schlägt die automatische Sicherung fehl oder läuft sie drei Tage lang nicht, zeigt die " +
+                        "Übersicht oben einen roten Hinweis, der zur Sicherung führt. Bei einem Fehlschlag kommt zusätzlich eine " +
+                        "Benachrichtigung, wo die App welche schicken darf.",
+                ),
+                Punkt(
+                    "Krafttraining: Mobil-Bilder korrigiert. Bei „Knie zum Ellbogen“, „Oberkörper aufdrehen“, „Stütz mit " +
+                        "Schultertippen“, „Nacken nach vorn“ und „Kobra“ knickt der Ellbogen jetzt richtig, dazu kleinere Fehler " +
+                        "wie Füße oder Kopf im Boden.",
+                    module = setOf("krafttraining"),
+                ),
+                Punkt(
+                    "Krafttraining: Aufwärmen vor Krafttraining ist kürzer und gezielter. Am meisten bringen danach 1–2 leichte " +
+                        "Sätze der ersten Übung, darauf weist der Vorschlag jetzt hin.",
+                    module = setOf("krafttraining"),
+                ),
+                Punkt(
+                    "Krafttraining: Der Trainingsplan setzt auf bewusst statt mehr. Er zählt die Sätze pro Muskel und Woche und " +
+                        "hört auf, wenn es genug ist, statt die Zeit aufzufüllen. Dazu 2–3 Sätze je Übung, längere Pausen und bei jeder " +
+                        "Übung „noch ~2 Wdh. im Tank“. Unter „Warum sieht der Plan so aus?“ steht die Begründung mit Quellen. " +
+                        "Einen bestehenden Plan einmal neu bauen, damit er die neuen Regeln bekommt.",
+                    module = setOf("krafttraining"),
+                ),
+                Punkt(
+                    "Krafttraining: Jede Übung hat jetzt „So geht's und wozu“: Ablauf in Schritten, wofür die Übung gut ist, " +
+                        "warum sie in deinem Plan so dosiert ist und was du damit schon geschafft hast.",
+                    module = setOf("krafttraining"),
+                ),
+                Punkt(
+                    "Krafttraining: Geht es bei den Grundübungen deines Plans etwa 3 Wochen nicht weiter, schlägt die App eine " +
+                        "Entlastungswoche vor: gleiche Tage, etwa halbe Sätze, rund 10 % weniger Gewicht. Danach geht es meist wieder voran.",
+                    module = setOf("krafttraining"),
+                ),
+            ),
+        ),
+        Version(
             66, "1.36.0",
             listOf(
                 Punkt(

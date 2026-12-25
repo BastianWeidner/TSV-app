@@ -35,6 +35,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.Settings
@@ -78,7 +79,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /** Pseudo-ID der Sicherungsseite (keine Unter-App heißt so). */
-private const val SICHERUNG = "__sicherung"
+private const val SICHERUNG = de.dachapp.module.Gesamtsicherung.SEITE
 
 /** Pseudo-ID der Einstellungsseite (seit 1.36.0). */
 private const val EINSTELLUNGEN = "__einstellungen"
@@ -101,7 +102,7 @@ fun DachApp(modules: List<SubApp>, start: String? = null, startNr: Int = 0) {
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     // Aus einer Benachrichtigung oder einem Widget geöffnet: gleich die passende Unter-App zeigen.
     LaunchedEffect(start, startNr) {
-        if (start != null && (modules.any { it.id == start } || (istRueckblick(start) && WochenWecker.aktiv(modules)))) openId = start
+        if (start != null && (modules.any { it.id == start } || start == SICHERUNG || (istRueckblick(start) && WochenWecker.aktiv(modules)))) openId = start
     }
 
     AnimatedContent(
@@ -164,7 +165,7 @@ fun DachApp(modules: List<SubApp>, start: String? = null, startNr: Int = 0) {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 Box(Modifier.safeDrawingPadding()) {
                     Overview(
-                        modules, onOpen = { openId = it.id }, onEinstellungen = { openId = EINSTELLUNGEN },
+                        modules, onOpen = { openId = it.id }, onEinstellungen = { openId = EINSTELLUNGEN }, onSicherung = { openId = SICHERUNG },
                         onWoche = if (WochenWecker.aktiv(modules)) ({ a -> openId = if (a == null) WOCHE else rueckblickZiel(a) }) else null,
                     )
                 }
@@ -202,7 +203,7 @@ internal fun appVersion(context: android.content.Context): String? = runCatching
 
 @Composable
 private fun Overview(
-    modules: List<SubApp>, onOpen: (SubApp) -> Unit, onEinstellungen: () -> Unit, onWoche: ((de.dachapp.module.Rueckblickart?) -> Unit)? = null,
+    modules: List<SubApp>, onOpen: (SubApp) -> Unit, onEinstellungen: () -> Unit, onSicherung: () -> Unit = {}, onWoche: ((de.dachapp.module.Rueckblickart?) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val speicher = remember(context) { Ausgeblendet(context.applicationContext) }
@@ -221,10 +222,13 @@ private fun Overview(
     LaunchedEffect(Unit) { update = withContext(Dispatchers.IO) { Aktualisierung.beimStart(context.applicationContext) } }
     val sichtbar = modules.filter { it.id !in ausgeblendet }
     var heute by remember { mutableStateOf<List<Pair<SubApp, String>>>(emptyList()) }
+    // Warnung, wenn die automatische Sicherung fehlschlug oder hängt (seit 1.37.0), siehe Sicherungswarnung.
+    var sicherungHinweis by remember { mutableStateOf<String?>(null) }
     // Heute-Zeile: jede Unter-App darf einen kurzen Hinweis liefern; jede Minute neu.
     LaunchedEffect(sichtbar) {
         while (true) {
             heute = withContext(Dispatchers.IO) { sichtbar.mapNotNull { m -> runCatching { m.heute(context.applicationContext) }.getOrNull()?.let { m to it } } }
+            sicherungHinweis = withContext(Dispatchers.IO) { runCatching { de.dachapp.module.Gesamtsicherung.hinweis(context.applicationContext) }.getOrNull() }
             delay(60_000)
         }
     }
@@ -272,9 +276,16 @@ private fun Overview(
             // Am letzten und ersten Tag eines Zeitraums (Woche: sonntags und montags) lädt ein Chip zum Rückblick ein.
             val rueckblickArt = java.time.LocalDate.now().let { d -> (de.dachapp.module.Zeitraum.endenAm(d) + de.dachapp.module.Zeitraum.beginnenAm(d)).maxByOrNull { it.ordinal } }
             val rueckblickTag = onWoche != null && rueckblickArt != null
-            if (heute.isNotEmpty() || rueckblickTag) {
+            if (heute.isNotEmpty() || rueckblickTag || sicherungHinweis != null) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        sicherungHinweis?.let { text ->
+                            AssistChip(
+                                onClick = onSicherung,
+                                label = { Text(text, maxLines = 1) },
+                                leadingIcon = { Icon(Icons.Filled.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(18.dp)) },
+                            )
+                        }
                         if (rueckblickTag && onWoche != null) {
                             AssistChip(
                                 onClick = { onWoche(rueckblickArt) },
