@@ -25,7 +25,7 @@ import de.dachapp.module.WasIstNeu.Version
 
 /**
  * „Was ist neu“ (Wunsch Bastian 2026-11-19): nach einem Update einmal die Änderungen zeigen, danach jederzeit
- * über „Was ist neu“ unten in der Übersicht. Strikt lokal: gemerkt wird nur der zuletzt gesehene versionCode
+ * über Einstellungen → „Was ist neu“. Strikt lokal: gemerkt wird nur der zuletzt gesehene versionCode
  * in den SharedPreferences, keine Berechtigung, kein Netz. Logik und Filter siehe core/module-api WasIstNeu.kt.
  *
  * Neue Version eintragen: oben in [LISTE] einen Eintrag mit dem neuen versionCode aus app/build.gradle.kts.
@@ -38,6 +38,23 @@ object Neuigkeiten {
     private const val DACH = "dach-app"
 
     val LISTE: List<Version> = listOf(
+        Version(
+            66, "1.36.0",
+            listOf(
+                Punkt(
+                    "Neue Seite „Einstellungen“ hinter dem Zahnrad: Profil, Sicherung, Updates, Was ist neu, Feedback und " +
+                        "welche Module in der Übersicht erscheinen, alles an einer Stelle.",
+                ),
+                Punkt(
+                    "Camper neu aufgebaut: Startseite mit Strom, kleiner Wasserwaage (groß per Knopf), Wasser und dem Koffer. " +
+                        "Der Renogy-Ladebooster wird direkt per Bluetooth gelesen (Strom → Geräte suchen, Renogy-App vorher schließen). " +
+                        "Der Koffer ist ein drehbares 3D-Modell, das Bett lässt sich hoch- und runterschieben. Gas und Tagebuch sind raus, " +
+                        "die Checklisten stecken im Menü ⋮.",
+                    module = setOf("camper"),
+                ),
+                Punkt("Unter der Haube auf den neuesten Stand gebracht (Android-Bibliotheken von Dezember 2026)."),
+            ),
+        ),
         Version(
             65, "1.35.0",
             listOf(

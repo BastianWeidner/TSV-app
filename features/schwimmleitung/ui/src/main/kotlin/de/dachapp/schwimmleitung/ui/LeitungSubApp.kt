@@ -1,5 +1,9 @@
 package de.dachapp.schwimmleitung.ui
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AdminPanelSettings
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -41,6 +45,12 @@ object SchwimmleitungSubApp : SubApp {
     override val id = "schwimmleitung"
     override val title = "Schwimmleitung"
     override val description = "Hallenbericht für Trainer; mit PIN: Kennzahlen, Sitzungsbericht, Protokolle, Aufgaben, Material, Belege und Scheine."
+    override val symbol: ImageVector get() = Icons.Filled.AdminPanelSettings
+    override val farbe = Color(0xFF3949AB)
+    override val info =
+        "Werkzeug für die Abteilungsleitung. Ohne PIN können Trainer in der Halle Defekte, Vorkommnisse und Belege " +
+            "melden. Mit Leitungs-PIN: Kennzahlen und Leitungsbericht, Protokolle, Aufgaben, Material, Belege und " +
+            "Scheine. Mehrere Geräte gleichen sich über eine Datei in Google Drive ab."
 
     @Composable
     override fun Content(onExit: () -> Unit) {

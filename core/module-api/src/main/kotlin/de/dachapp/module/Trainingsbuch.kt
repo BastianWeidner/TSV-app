@@ -1,6 +1,7 @@
 package de.dachapp.module
 
 import android.content.Context
+import android.util.AtomicFile
 import java.io.File
 
 /**
@@ -17,15 +18,24 @@ object Trainingsbuch {
 
     private fun datei(context: Context) = File(context.applicationContext.filesDir, DATEI)
 
+    /** Atomar über eine Nebendatei: ein Abbruch mitten im Schreiben lässt den alten Stand stehen. */
     fun schreiben(context: Context, eintraege: List<Eintrag>) = synchronized(sperre) {
-        datei(context).writeText(text(eintraege))
+        val f = AtomicFile(datei(context))
+        val out = f.startWrite()
+        try {
+            out.write(text(eintraege).encodeToByteArray())
+            f.finishWrite(out)
+        } catch (e: Exception) {
+            f.failWrite(out)
+            throw e
+        }
     }
 
     /** Alle Einträge, älteste zuerst. */
     fun lesen(context: Context): List<Eintrag> = synchronized(sperre) {
-        val f = datei(context)
-        if (!f.exists()) return emptyList()
-        lesen(f.readText())
+        val f = AtomicFile(datei(context))
+        if (!f.baseFile.exists()) return emptyList()
+        lesen(f.readFully().decodeToString())
     }
 
     fun text(eintraege: List<Eintrag>): String =

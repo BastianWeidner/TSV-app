@@ -1,5 +1,9 @@
 package de.dachapp.schwimmgruppen.ui
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Groups
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import android.content.Context
 import de.dachapp.schwimmgruppen.logic.Kalender
 import androidx.activity.compose.BackHandler
@@ -30,6 +34,11 @@ object SchwimmgruppenSubApp : SubApp {
     override val id = "schwimmgruppen"
     override val title = "Schwimmgruppen"
     override val description = "Mitgliederliste übernehmen, Schwimmer in Gruppen einteilen, Anwesenheit, Zeiten und Erfolge festhalten."
+    override val symbol: ImageVector get() = Icons.Filled.Groups
+    override val farbe = Color(0xFF00897B)
+    override val info =
+        "Trainingsgruppen der Abteilung Schwimmen. Mitgliederliste aus Excel oder CSV übernehmen, Schwimmer in " +
+            "Gruppen einteilen, Anwesenheit, Zeiten und Erfolge festhalten. Auf dem Tablet mit Gruppen als Spalten."
 
     @Composable
     override fun Content(onExit: () -> Unit) {
